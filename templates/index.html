@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Lanyard Generator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        .header {
+            background: #013369;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 2em; margin-bottom: 5px; }
+        .header p { color: #aac; font-size: 1.1em; }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #013369; margin-bottom: 20px; }
+        .form-group { margin-bottom: 18px; }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input[type="text"], input[type="date"], select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #013369;
+        }
+        .row { display: flex; gap: 15px; }
+        .row .form-group { flex: 1; }
+        .btn {
+            display: inline-block;
+            background: #013369;
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .btn:hover { background: #be0a26; }
+        .flash { padding: 12px; border-radius: 5px; margin-bottom: 15px; background: #ffe0e0; color: #a00; }
+        nav { text-align: center; margin: 20px; }
+        nav a {
+            color: #013369;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 15px;
+            font-size: 1.1em;
+        }
+        nav a:hover { color: #be0a26; }
+        .info-box {
+            background: #e8f0fe;
+            border-left: 4px solid #013369;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.95em;
+            color: #444;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>NFL Secure Lanyard System</h1>
+        <p>{{ event_name }} &mdash; {{ event_year }}</p>
+    </div>
+
+    <nav>
+        <a href="/">Generate Lanyard</a>
+        <a href="/verify">Verify Image</a>
+    </nav>
+
+    <div class="container">
+        <h2>Generate Lanyard</h2>
+
+        <div class="info-box">
+            Upload your photo and fill in your ticket details. Your photo will be
+            embedded with an invisible digital watermark that security can verify
+            at the gate. The lanyard image will be downloaded automatically.
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="/generate" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="photo">Your Photo</label>
+                <input type="file" id="photo" name="photo" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="John Smith" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event_date">Event Date</label>
+                <input type="date" id="event_date" name="event_date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ticket_type">Ticket Type</label>
+                <select id="ticket_type" name="ticket_type">
+                    <option value="GENERAL ADMISSION">General Admission</option>
+                    <option value="VIP">VIP</option>
+                    <option value="PRESS">Press</option>
+                    <option value="STAFF">Staff</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="seat_section">Section</label>
+                    <input type="text" id="seat_section" name="seat_section" placeholder="142" required>
+                </div>
+                <div class="form-group">
+                    <label for="seat_row">Row</label>
+                    <input type="text" id="seat_row" name="seat_row" placeholder="A" required>
+                </div>
+                <div class="form-group">
+                    <label for="seat_number">Seat</label>
+                    <input type="text" id="seat_number" name="seat_number" placeholder="12" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Generate Secure Lanyard</button>
+        </form>
+    </div>
+</body>
+</html>
